@@ -1,14 +1,908 @@
 <!DOCTYPE html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>klar-site-14</title>
-    <link rel="stylesheet" href="style.css">
-    <script src="script.js" defer></script>
-  </head>
-  <body>
-    <h1>klar-site-14</h1>
-    <p>Edit this page with Klar.</p>
-  </body>
+<html lang="en" class="uxfolio-q8n4__root">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="A futuristic dark-mode portfolio website for a UX designer." />
+  <title>Add your name — UX Designer Portfolio</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <style>
+    .uxfolio-q8n4__root {
+      --uxfolio-q8n4-black: #09090b;
+      --uxfolio-q8n4-black-soft: #111113;
+      --uxfolio-q8n4-glass: rgba(255, 255, 255, 0.065);
+      --uxfolio-q8n4-glass-strong: rgba(255, 255, 255, 0.105);
+      --uxfolio-q8n4-border: rgba(255, 255, 255, 0.13);
+      --uxfolio-q8n4-border-bright: rgba(196, 181, 253, 0.42);
+      --uxfolio-q8n4-text: #f8fafc;
+      --uxfolio-q8n4-muted: #a1a1aa;
+      --uxfolio-q8n4-purple: #a855f7;
+      --uxfolio-q8n4-violet: #7c3aed;
+      --uxfolio-q8n4-cyan: #22d3ee;
+      --uxfolio-q8n4-pink: #ec4899;
+      --uxfolio-q8n4-lime: #a3e635;
+      --uxfolio-q8n4-shadow-purple: 0 0 42px rgba(168, 85, 247, 0.28);
+      --uxfolio-q8n4-shadow-cyan: 0 0 42px rgba(34, 211, 238, 0.16);
+      --uxfolio-q8n4-radius-large: 34px;
+      --uxfolio-q8n4-radius-medium: 24px;
+      --uxfolio-q8n4-radius-small: 16px;
+      --uxfolio-q8n4-page-max: 1180px;
+      --uxfolio-q8n4-pointer-x: 50%;
+      --uxfolio-q8n4-pointer-y: 12%;
+      background: var(--uxfolio-q8n4-black);
+      color: var(--uxfolio-q8n4-text);
+      font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      scroll-behavior: smooth;
+    }
+
+    .uxfolio-q8n4__body {
+      min-height: 100vh;
+      margin: 0;
+      overflow-x: hidden;
+      background:
+        radial-gradient(circle at var(--uxfolio-q8n4-pointer-x) var(--uxfolio-q8n4-pointer-y), rgba(168, 85, 247, 0.18), transparent 32rem),
+        radial-gradient(circle at 20% 10%, rgba(34, 211, 238, 0.12), transparent 28rem),
+        radial-gradient(circle at 88% 34%, rgba(236, 72, 153, 0.11), transparent 24rem),
+        linear-gradient(180deg, #09090b 0%, #0a0612 48%, #09090b 100%);
+    }
+
+    .uxfolio-q8n4__body *,
+    .uxfolio-q8n4__body *::before,
+    .uxfolio-q8n4__body *::after {
+      box-sizing: border-box;
+    }
+
+    .uxfolio-q8n4__page-sheen {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      pointer-events: none;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+      background-size: 64px 64px;
+      mask-image: radial-gradient(circle at center, black, transparent 82%);
+    }
+
+    .uxfolio-q8n4__page-orb-a {
+      position: fixed;
+      width: 34rem;
+      height: 34rem;
+      left: -16rem;
+      top: 12rem;
+      z-index: -3;
+      border-radius: 999px;
+      background: rgba(124, 58, 237, 0.28);
+      filter: blur(72px);
+      pointer-events: none;
+    }
+
+    .uxfolio-q8n4__page-orb-b {
+      position: fixed;
+      width: 28rem;
+      height: 28rem;
+      right: -12rem;
+      top: 34rem;
+      z-index: -3;
+      border-radius: 999px;
+      background: rgba(34, 211, 238, 0.16);
+      filter: blur(82px);
+      pointer-events: none;
+    }
+
+    .uxfolio-q8n4__navigation {
+      width: min(calc(100% - 32px), var(--uxfolio-q8n4-page-max));
+      margin: 0 auto;
+      padding: 24px 0 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .uxfolio-q8n4__mark-link {
+      color: var(--uxfolio-q8n4-text);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      letter-spacing: -0.04em;
+    }
+
+    .uxfolio-q8n4__mark-glyph {
+      width: 36px;
+      height: 36px;
+      border-radius: 12px;
+      display: inline-grid;
+      place-items: center;
+      background:
+        linear-gradient(135deg, rgba(168, 85, 247, 0.95), rgba(34, 211, 238, 0.78)),
+        rgba(255, 255, 255, 0.08);
+      box-shadow: var(--uxfolio-q8n4-shadow-purple);
+      color: #09090b;
+      font-weight: 900;
+    }
+
+    .uxfolio-q8n4__nav-cluster {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .uxfolio-q8n4__nav-link {
+      color: rgba(248, 250, 252, 0.76);
+      text-decoration: none;
+      font-size: 0.94rem;
+      font-weight: 600;
+      transition: color 180ms ease, text-shadow 180ms ease;
+    }
+
+    .uxfolio-q8n4__nav-link:hover {
+      color: #ffffff;
+      text-shadow: 0 0 18px rgba(168, 85, 247, 0.8);
+    }
+
+    .uxfolio-q8n4__intro-zone {
+      width: min(calc(100% - 32px), var(--uxfolio-q8n4-page-max));
+      min-height: 78vh;
+      margin: 0 auto;
+      padding: 96px 0 72px;
+      display: grid;
+      place-items: center;
+      text-align: center;
+    }
+
+    .uxfolio-q8n4__intro-panel {
+      width: 100%;
+      position: relative;
+      isolation: isolate;
+    }
+
+    .uxfolio-q8n4__intro-kicker {
+      width: fit-content;
+      margin: 0 auto 22px;
+      padding: 9px 14px;
+      border: 1px solid rgba(196, 181, 253, 0.24);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.055);
+      backdrop-filter: blur(18px);
+      color: rgba(216, 180, 254, 0.95);
+      font-size: 0.83rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      box-shadow: 0 0 28px rgba(168, 85, 247, 0.12);
+    }
+
+    .uxfolio-q8n4__intro-headline {
+      max-width: 1020px;
+      margin: 0 auto;
+      font-size: clamp(4rem, 13vw, 11.5rem);
+      line-height: 0.86;
+      letter-spacing: -0.105em;
+      font-weight: 900;
+      color: #ffffff;
+      text-wrap: balance;
+    }
+
+    .uxfolio-q8n4__intro-headline-accent {
+      display: inline-block;
+      background: linear-gradient(90deg, #ffffff 5%, #d8b4fe 34%, #22d3ee 72%, #ffffff 100%);
+      background-size: 180% 100%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: uxfolio-q8n4__gradient-drift 7s ease-in-out infinite;
+      filter: drop-shadow(0 0 26px rgba(168, 85, 247, 0.22));
+    }
+
+    .uxfolio-q8n4__intro-description {
+      max-width: 690px;
+      margin: 30px auto 0;
+      color: var(--uxfolio-q8n4-muted);
+      font-size: clamp(1rem, 1.8vw, 1.22rem);
+      line-height: 1.75;
+    }
+
+    .uxfolio-q8n4__marquee-frame {
+      width: 100vw;
+      margin-left: calc(50% - 50vw);
+      margin-top: 54px;
+      overflow: hidden;
+      border-block: 1px solid rgba(255, 255, 255, 0.1);
+      background:
+        linear-gradient(90deg, rgba(9, 9, 11, 0.96), rgba(9, 9, 11, 0.24), rgba(9, 9, 11, 0.96)),
+        rgba(255, 255, 255, 0.035);
+      backdrop-filter: blur(20px);
+    }
+
+    .uxfolio-q8n4__marquee-track {
+      display: flex;
+      width: max-content;
+      animation: uxfolio-q8n4__marquee-slide 30s linear infinite;
+    }
+
+    .uxfolio-q8n4__marquee-line {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      padding: 18px 10px;
+      white-space: nowrap;
+    }
+
+    .uxfolio-q8n4__marquee-skill {
+      color: rgba(248, 250, 252, 0.88);
+      font-weight: 800;
+      font-size: clamp(1rem, 2vw, 1.45rem);
+      letter-spacing: -0.035em;
+    }
+
+    .uxfolio-q8n4__marquee-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--uxfolio-q8n4-purple);
+      box-shadow: 0 0 18px rgba(168, 85, 247, 0.9);
+    }
+
+    .uxfolio-q8n4__work-zone {
+      width: min(calc(100% - 32px), var(--uxfolio-q8n4-page-max));
+      margin: 0 auto;
+      padding: 70px 0 104px;
+    }
+
+    .uxfolio-q8n4__zone-label {
+      color: rgba(34, 211, 238, 0.88);
+      font-size: 0.84rem;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      margin: 0 0 14px;
+    }
+
+    .uxfolio-q8n4__zone-heading {
+      max-width: 780px;
+      margin: 0;
+      color: #ffffff;
+      font-size: clamp(2.4rem, 6vw, 5.4rem);
+      line-height: 0.95;
+      letter-spacing: -0.075em;
+      font-weight: 900;
+      text-wrap: balance;
+    }
+
+    .uxfolio-q8n4__zone-note {
+      max-width: 640px;
+      margin: 20px 0 0;
+      color: var(--uxfolio-q8n4-muted);
+      font-size: 1.04rem;
+      line-height: 1.75;
+    }
+
+    .uxfolio-q8n4__bento-matrix {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-auto-rows: minmax(250px, auto);
+      gap: 18px;
+      margin-top: 42px;
+    }
+
+    .uxfolio-q8n4__project-tile {
+      position: relative;
+      overflow: hidden;
+      min-height: 250px;
+      padding: 26px;
+      border: 1px solid var(--uxfolio-q8n4-border);
+      border-radius: var(--uxfolio-q8n4-radius-large);
+      background:
+        linear-gradient(145deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.035)),
+        rgba(13, 13, 18, 0.78);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(24px);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 220ms ease, border-color 220ms ease, box-shadow 220ms ease, background 220ms ease;
+    }
+
+    .uxfolio-q8n4__project-tile::before {
+      content: "";
+      position: absolute;
+      inset: -1px;
+      z-index: -1;
+      border-radius: inherit;
+      opacity: 0;
+      background:
+        radial-gradient(circle at 20% 20%, rgba(34, 211, 238, 0.32), transparent 34%),
+        radial-gradient(circle at 80% 0%, rgba(168, 85, 247, 0.38), transparent 38%),
+        linear-gradient(135deg, rgba(168, 85, 247, 0.22), rgba(34, 211, 238, 0.12));
+      transition: opacity 220ms ease;
+    }
+
+    .uxfolio-q8n4__project-tile:hover {
+      transform: translateY(-6px);
+      border-color: var(--uxfolio-q8n4-border-bright);
+      box-shadow: var(--uxfolio-q8n4-shadow-purple), var(--uxfolio-q8n4-shadow-cyan), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+      background:
+        linear-gradient(145deg, rgba(255, 255, 255, 0.13), rgba(255, 255, 255, 0.045)),
+        rgba(13, 13, 18, 0.82);
+    }
+
+    .uxfolio-q8n4__project-tile:hover::before {
+      opacity: 1;
+    }
+
+    .uxfolio-q8n4__project-tile-wide {
+      grid-column: span 2;
+    }
+
+    .uxfolio-q8n4__project-tile-tall {
+      grid-row: span 2;
+      min-height: 520px;
+    }
+
+    .uxfolio-q8n4__project-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .uxfolio-q8n4__project-pill {
+      padding: 8px 11px;
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      border-radius: 999px;
+      color: rgba(248, 250, 252, 0.8);
+      background: rgba(255, 255, 255, 0.055);
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .uxfolio-q8n4__project-year {
+      color: rgba(248, 250, 252, 0.54);
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+
+    .uxfolio-q8n4__project-visual {
+      min-height: 126px;
+      margin: 26px 0;
+      border-radius: 22px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      background:
+        radial-gradient(circle at 25% 20%, rgba(34, 211, 238, 0.28), transparent 32%),
+        radial-gradient(circle at 78% 34%, rgba(168, 85, 247, 0.34), transparent 30%),
+        linear-gradient(135deg, rgba(255, 255, 255, 0.09), rgba(255, 255, 255, 0.025));
+      position: relative;
+      overflow: hidden;
+      z-index: 1;
+    }
+
+    .uxfolio-q8n4__project-visual::after {
+      content: "";
+      position: absolute;
+      inset: 16px;
+      border-radius: 16px;
+      background:
+        linear-gradient(90deg, rgba(255, 255, 255, 0.14) 0 18%, transparent 18% 24%, rgba(255, 255, 255, 0.09) 24% 62%, transparent 62%),
+        linear-gradient(rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.03));
+      opacity: 0.72;
+    }
+
+    .uxfolio-q8n4__project-name {
+      margin: 0;
+      color: #ffffff;
+      font-size: clamp(1.65rem, 3vw, 2.7rem);
+      line-height: 1;
+      letter-spacing: -0.065em;
+      font-weight: 900;
+      position: relative;
+      z-index: 1;
+    }
+
+    .uxfolio-q8n4__project-summary {
+      margin: 14px 0 0;
+      color: rgba(212, 212, 216, 0.82);
+      line-height: 1.65;
+      position: relative;
+      z-index: 1;
+    }
+
+    .uxfolio-q8n4__about-zone {
+      width: min(calc(100% - 32px), var(--uxfolio-q8n4-page-max));
+      margin: 0 auto;
+      padding: 24px 0 112px;
+    }
+
+    .uxfolio-q8n4__about-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(320px, 0.95fr);
+      gap: 28px;
+      align-items: stretch;
+      margin-top: 38px;
+    }
+
+    .uxfolio-q8n4__about-copy-panel {
+      padding: clamp(26px, 5vw, 48px);
+      border: 1px solid var(--uxfolio-q8n4-border);
+      border-radius: var(--uxfolio-q8n4-radius-large);
+      background:
+        linear-gradient(145deg, rgba(255, 255, 255, 0.095), rgba(255, 255, 255, 0.035)),
+        rgba(13, 13, 18, 0.76);
+      backdrop-filter: blur(24px);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+
+    .uxfolio-q8n4__about-paragraph {
+      margin: 0;
+      color: rgba(228, 228, 231, 0.86);
+      font-size: clamp(1.05rem, 2vw, 1.24rem);
+      line-height: 1.78;
+    }
+
+    .uxfolio-q8n4__about-paragraph + .uxfolio-q8n4__about-paragraph {
+      margin-top: 20px;
+    }
+
+    .uxfolio-q8n4__about-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 30px;
+    }
+
+    .uxfolio-q8n4__about-tag {
+      padding: 10px 13px;
+      border-radius: 999px;
+      border: 1px solid rgba(196, 181, 253, 0.18);
+      background: rgba(255, 255, 255, 0.055);
+      color: rgba(248, 250, 252, 0.78);
+      font-weight: 700;
+      font-size: 0.88rem;
+    }
+
+    .uxfolio-q8n4__portrait-panel {
+      min-height: 520px;
+      border: 1px solid var(--uxfolio-q8n4-border);
+      border-radius: 42px;
+      padding: 18px;
+      background:
+        radial-gradient(circle at 50% 10%, rgba(168, 85, 247, 0.22), transparent 34%),
+        linear-gradient(145deg, rgba(255, 255, 255, 0.09), rgba(255, 255, 255, 0.03));
+      backdrop-filter: blur(24px);
+      box-shadow: var(--uxfolio-q8n4-shadow-purple), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+
+    .uxfolio-q8n4__portrait-mask {
+      width: 100%;
+      height: 100%;
+      min-height: 482px;
+      border-radius: 32px;
+      overflow: hidden;
+      position: relative;
+      display: grid;
+      place-items: center;
+      background:
+        radial-gradient(circle at 50% 28%, rgba(248, 250, 252, 0.2), transparent 10%),
+        radial-gradient(circle at 50% 40%, rgba(168, 85, 247, 0.38), transparent 20%),
+        linear-gradient(180deg, rgba(39, 39, 42, 0.82), rgba(9, 9, 11, 0.94));
+    }
+
+    .uxfolio-q8n4__portrait-mask::before {
+      content: "";
+      position: absolute;
+      width: 46%;
+      aspect-ratio: 1;
+      top: 18%;
+      border-radius: 42% 42% 48% 48%;
+      background:
+        radial-gradient(circle at 36% 36%, rgba(255, 255, 255, 0.22), transparent 8%),
+        linear-gradient(145deg, rgba(248, 250, 252, 0.34), rgba(168, 85, 247, 0.14));
+      box-shadow: 0 0 54px rgba(168, 85, 247, 0.28);
+    }
+
+    .uxfolio-q8n4__portrait-mask::after {
+      content: "";
+      position: absolute;
+      width: 72%;
+      height: 48%;
+      bottom: -8%;
+      border-radius: 46% 46% 0 0;
+      background:
+        radial-gradient(circle at 50% 0%, rgba(34, 211, 238, 0.18), transparent 30%),
+        linear-gradient(145deg, rgba(168, 85, 247, 0.24), rgba(255, 255, 255, 0.06));
+    }
+
+    .uxfolio-q8n4__portrait-text {
+      position: relative;
+      z-index: 2;
+      margin-top: auto;
+      margin-bottom: 42px;
+      padding: 10px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(9, 9, 11, 0.48);
+      color: rgba(248, 250, 252, 0.76);
+      backdrop-filter: blur(14px);
+      font-size: 0.9rem;
+      font-weight: 800;
+    }
+
+    .uxfolio-q8n4__footer-zone {
+      width: min(calc(100% - 32px), var(--uxfolio-q8n4-page-max));
+      margin: 0 auto;
+      padding: 46px 0 54px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 26px;
+    }
+
+    .uxfolio-q8n4__footer-note {
+      margin: 0;
+      color: rgba(161, 161, 170, 0.82);
+      line-height: 1.6;
+    }
+
+    .uxfolio-q8n4__social-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 18px 26px;
+    }
+
+    .uxfolio-q8n4__social-link {
+      color: #ffffff;
+      text-decoration: none;
+      font-size: clamp(1.6rem, 4vw, 3.2rem);
+      line-height: 1;
+      letter-spacing: -0.075em;
+      font-weight: 900;
+      background-image: linear-gradient(90deg, var(--uxfolio-q8n4-purple), var(--uxfolio-q8n4-cyan));
+      background-position: 0 100%;
+      background-repeat: no-repeat;
+      background-size: 0% 3px;
+      transition: background-size 220ms ease, color 220ms ease, text-shadow 220ms ease;
+    }
+
+    .uxfolio-q8n4__social-link:hover {
+      color: #f5f3ff;
+      background-size: 100% 3px;
+      text-shadow: 0 0 22px rgba(168, 85, 247, 0.38);
+    }
+
+    @keyframes uxfolio-q8n4__marquee-slide {
+      from {
+        transform: translate3d(0, 0, 0);
+      }
+
+      to {
+        transform: translate3d(-50%, 0, 0);
+      }
+    }
+
+    @keyframes uxfolio-q8n4__gradient-drift {
+      0%,
+      100% {
+        background-position: 0% 50%;
+      }
+
+      50% {
+        background-position: 100% 50%;
+      }
+    }
+
+    @media (max-width: 860px) {
+      .uxfolio-q8n4__navigation {
+        align-items: flex-start;
+      }
+
+      .uxfolio-q8n4__nav-cluster {
+        gap: 12px;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+      }
+
+      .uxfolio-q8n4__intro-zone {
+        min-height: auto;
+        padding: 76px 0 58px;
+      }
+
+      .uxfolio-q8n4__bento-matrix {
+        grid-template-columns: 1fr;
+        grid-auto-rows: auto;
+      }
+
+      .uxfolio-q8n4__project-tile-wide,
+      .uxfolio-q8n4__project-tile-tall {
+        grid-column: auto;
+        grid-row: auto;
+      }
+
+      .uxfolio-q8n4__project-tile-tall {
+        min-height: 250px;
+      }
+
+      .uxfolio-q8n4__about-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .uxfolio-q8n4__portrait-panel {
+        min-height: 420px;
+      }
+
+      .uxfolio-q8n4__portrait-mask {
+        min-height: 382px;
+      }
+
+      .uxfolio-q8n4__footer-zone {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .uxfolio-q8n4__social-row {
+        justify-content: flex-start;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .uxfolio-q8n4__navigation {
+        flex-direction: column;
+      }
+
+      .uxfolio-q8n4__nav-cluster {
+        justify-content: flex-start;
+      }
+
+      .uxfolio-q8n4__intro-headline {
+        font-size: clamp(3.7rem, 22vw, 7rem);
+      }
+
+      .uxfolio-q8n4__project-tile {
+        padding: 22px;
+        border-radius: 26px;
+      }
+
+      .uxfolio-q8n4__about-copy-panel {
+        border-radius: 26px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .uxfolio-q8n4__root {
+        scroll-behavior: auto;
+      }
+
+      .uxfolio-q8n4__marquee-track,
+      .uxfolio-q8n4__intro-headline-accent {
+        animation: none;
+      }
+
+      .uxfolio-q8n4__project-tile {
+        transition: none;
+      }
+    }
+  </style>
+</head>
+
+<body class="uxfolio-q8n4__body">
+  <div class="uxfolio-q8n4__page-sheen" aria-hidden="true"></div>
+  <div class="uxfolio-q8n4__page-orb-a" aria-hidden="true"></div>
+  <div class="uxfolio-q8n4__page-orb-b" aria-hidden="true"></div>
+
+  <nav class="uxfolio-q8n4__navigation" aria-label="Portfolio navigation">
+    <a class="uxfolio-q8n4__mark-link" href="#uxfolio-q8n4__top-anchor" aria-label="Go to top">
+      <span class="uxfolio-q8n4__mark-glyph">UX</span>
+      <span>Add your name</span>
+    </a>
+
+    <div class="uxfolio-q8n4__nav-cluster">
+      <a class="uxfolio-q8n4__nav-link" href="#uxfolio-q8n4__work-anchor">Work</a>
+      <a class="uxfolio-q8n4__nav-link" href="#uxfolio-q8n4__about-anchor">About</a>
+      <a class="uxfolio-q8n4__nav-link" href="#uxfolio-q8n4__connect-anchor">Connect</a>
+    </div>
+  </nav>
+
+  <main id="uxfolio-q8n4__top-anchor">
+    <header class="uxfolio-q8n4__intro-zone">
+      <div class="uxfolio-q8n4__intro-panel">
+        <p class="uxfolio-q8n4__intro-kicker">Futuristic UX portfolio</p>
+        <h1 class="uxfolio-q8n4__intro-headline">
+          <span class="uxfolio-q8n4__intro-headline-accent">Add your name.</span>
+        </h1>
+        <p class="uxfolio-q8n4__intro-description">
+          Designing luminous, human-centered digital products through research, systems thinking,
+          interaction craft, and immersive interface storytelling.
+        </p>
+
+        <div class="uxfolio-q8n4__marquee-frame" aria-label="Scrolling list of UX design skills">
+          <div class="uxfolio-q8n4__marquee-track">
+            <div class="uxfolio-q8n4__marquee-line">
+              <span class="uxfolio-q8n4__marquee-skill">Product Strategy</span>
+              <span class="uxfolio-q8n4__marquee-dot"></span>
+              <span class="uxfolio-q8n4__marquee-skill">UX Research</span>
+              <span class="uxfolio-q8n4__marquee-dot"></span>
+              <span class="uxfolio-q8n4__marquee-skill">Interaction Design</span>
+              <span class="uxfolio-q8n4__marquee-dot"></span>
+              <span class="uxfolio-q8n4__marquee-skill">Design Systems</span>
+              <span class="uxfolio-q8n4__marquee-dot"></span>
+              <span class="uxfolio-q8n4__marquee-skill">Prototyping</span>
+              <span class="uxfolio-q8n4__marquee-dot"></span>
+              <span class="uxfolio-q8n4__marquee-skill">Usability Testing</span>
+              <span class="uxfolio-q8n4__marquee-dot"></span>
+              <span class="uxfolio-q8n4__marquee-skill">AI Interfaces</span>
+              <span class="uxfolio-q8n4__marquee-dot"></span>
+            </div>
+            <div class="uxfolio-q8n4__marquee-line" aria-hidden="true">
+              <span class="uxfolio-q8n4__marquee-skill">Product Strategy</span>
+              <span class="uxfolio-q8n4__marquee-dot"></span>
+              <span class="uxfolio-q8n4__marquee-skill">UX Research</span>
+              <span class="uxfolio-q8n4__marquee-dot"></span>
+              <span class="uxfolio-q8n4__marquee-skill">Interaction Design</span>
+              <span class="uxfolio-q8n4__marquee-dot"></span>
+              <span class="uxfolio-q8n4__marquee-skill">Design Systems</span>
+              <span class="uxfolio-q8n4__marquee-dot"></span>
+              <span class="uxfolio-q8n4__marquee-skill">Prototyping</span>
+              <span class="uxfolio-q8n4__marquee-dot"></span>
+              <span class="uxfolio-q8n4__marquee-skill">Usability Testing</span>
+              <span class="uxfolio-q8n4__marquee-dot"></span>
+              <span class="uxfolio-q8n4__marquee-skill">AI Interfaces</span>
+              <span class="uxfolio-q8n4__marquee-dot"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <section id="uxfolio-q8n4__work-anchor" class="uxfolio-q8n4__work-zone" aria-labelledby="uxfolio-q8n4__work-heading">
+      <p class="uxfolio-q8n4__zone-label">Selected work</p>
+      <h2 id="uxfolio-q8n4__work-heading" class="uxfolio-q8n4__zone-heading">Bento-shaped case studies for digital futures.</h2>
+      <p class="uxfolio-q8n4__zone-note">
+        Replace these placeholders with your strongest projects, outcomes, metrics, and process snapshots.
+      </p>
+
+      <div class="uxfolio-q8n4__bento-matrix">
+        <article class="uxfolio-q8n4__project-tile uxfolio-q8n4__project-tile-wide">
+          <div class="uxfolio-q8n4__project-meta">
+            <span class="uxfolio-q8n4__project-pill">SaaS Platform</span>
+            <span class="uxfolio-q8n4__project-year">2025</span>
+          </div>
+          <div class="uxfolio-q8n4__project-visual" aria-hidden="true"></div>
+          <div>
+            <h3 class="uxfolio-q8n4__project-name">Nova Analytics</h3>
+            <p class="uxfolio-q8n4__project-summary">
+              Reframed complex data workflows into a guided dashboard experience for faster team decisions.
+            </p>
+          </div>
+        </article>
+
+        <article class="uxfolio-q8n4__project-tile uxfolio-q8n4__project-tile-tall">
+          <div class="uxfolio-q8n4__project-meta">
+            <span class="uxfolio-q8n4__project-pill">Mobile UX</span>
+            <span class="uxfolio-q8n4__project-year">2024</span>
+          </div>
+          <div class="uxfolio-q8n4__project-visual" aria-hidden="true"></div>
+          <div>
+            <h3 class="uxfolio-q8n4__project-name">Pulse Wallet</h3>
+            <p class="uxfolio-q8n4__project-summary">
+              A secure fintech experience focused on trust, clarity, onboarding, and daily financial rituals.
+            </p>
+          </div>
+        </article>
+
+        <article class="uxfolio-q8n4__project-tile">
+          <div class="uxfolio-q8n4__project-meta">
+            <span class="uxfolio-q8n4__project-pill">Design System</span>
+            <span class="uxfolio-q8n4__project-year">2024</span>
+          </div>
+          <div>
+            <h3 class="uxfolio-q8n4__project-name">Orbit UI</h3>
+            <p class="uxfolio-q8n4__project-summary">
+              Built a scalable component language for cross-product consistency.
+            </p>
+          </div>
+        </article>
+
+        <article class="uxfolio-q8n4__project-tile">
+          <div class="uxfolio-q8n4__project-meta">
+            <span class="uxfolio-q8n4__project-pill">Research</span>
+            <span class="uxfolio-q8n4__project-year">2023</span>
+          </div>
+          <div>
+            <h3 class="uxfolio-q8n4__project-name">Care Pathways</h3>
+            <p class="uxfolio-q8n4__project-summary">
+              Synthesized patient journeys into service improvements for a healthcare team.
+            </p>
+          </div>
+        </article>
+
+        <article class="uxfolio-q8n4__project-tile uxfolio-q8n4__project-tile-wide">
+          <div class="uxfolio-q8n4__project-meta">
+            <span class="uxfolio-q8n4__project-pill">AI Product</span>
+            <span class="uxfolio-q8n4__project-year">2025</span>
+          </div>
+          <div class="uxfolio-q8n4__project-visual" aria-hidden="true"></div>
+          <div>
+            <h3 class="uxfolio-q8n4__project-name">Signal Studio</h3>
+            <p class="uxfolio-q8n4__project-summary">
+              Designed a collaborative AI workspace that keeps expert users in control of every generated output.
+            </p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="uxfolio-q8n4__about-anchor" class="uxfolio-q8n4__about-zone" aria-labelledby="uxfolio-q8n4__about-heading">
+      <p class="uxfolio-q8n4__zone-label">About</p>
+      <h2 id="uxfolio-q8n4__about-heading" class="uxfolio-q8n4__zone-heading">I turn ambiguity into elegant product experiences.</h2>
+
+      <div class="uxfolio-q8n4__about-grid">
+        <div class="uxfolio-q8n4__about-copy-panel">
+          <p class="uxfolio-q8n4__about-paragraph">
+            I’m a UX designer working at the intersection of research, strategy, and interface craft.
+            My process blends user insight with polished execution, helping teams move from uncertain
+            product questions to confident, measurable design decisions.
+          </p>
+          <p class="uxfolio-q8n4__about-paragraph">
+            I care about systems that feel calm, accessible, and futuristic without sacrificing usability.
+            Whether mapping a complex workflow or prototyping a high-fidelity interaction, I design for
+            momentum, clarity, and trust.
+          </p>
+
+          <div class="uxfolio-q8n4__about-tags" aria-label="Design focus areas">
+            <span class="uxfolio-q8n4__about-tag">Journey Mapping</span>
+            <span class="uxfolio-q8n4__about-tag">Wireframing</span>
+            <span class="uxfolio-q8n4__about-tag">Figma Systems</span>
+            <span class="uxfolio-q8n4__about-tag">Accessibility</span>
+            <span class="uxfolio-q8n4__about-tag">Product Discovery</span>
+          </div>
+        </div>
+
+        <div class="uxfolio-q8n4__portrait-panel" aria-label="Headshot placeholder">
+          <div class="uxfolio-q8n4__portrait-mask">
+            <span class="uxfolio-q8n4__portrait-text">Headshot placeholder</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="uxfolio-q8n4__connect-anchor" class="uxfolio-q8n4__footer-zone">
+    <p class="uxfolio-q8n4__footer-note">
+      Available for product design, UX research, and design system collaborations.
+    </p>
+
+    <div class="uxfolio-q8n4__social-row" aria-label="Social links">
+      <a class="uxfolio-q8n4__social-link" href="https://www.linkedin.com/" target="_blank" rel="noreferrer">LinkedIn</a>
+      <a class="uxfolio-q8n4__social-link" href="https://dribbble.com/" target="_blank" rel="noreferrer">Dribbble</a>
+      <a class="uxfolio-q8n4__social-link" href="mailto:hello@example.com">Email</a>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var uxfolioQ8n4Body = document.querySelector(".uxfolio-q8n4__body");
+
+      if (!uxfolioQ8n4Body) {
+        return;
+      }
+
+      window.addEventListener("pointermove", function (uxfolioQ8n4Event) {
+        var uxfolioQ8n4X = Math.round((uxfolioQ8n4Event.clientX / window.innerWidth) * 100);
+        var uxfolioQ8n4Y = Math.round((uxfolioQ8n4Event.clientY / window.innerHeight) * 100);
+
+        uxfolioQ8n4Body.style.setProperty("--uxfolio-q8n4-pointer-x", uxfolioQ8n4X + "%");
+        uxfolioQ8n4Body.style.setProperty("--uxfolio-q8n4-pointer-y", uxfolioQ8n4Y + "%");
+      });
+    })();
+  </script>
+</body>
 </html>
